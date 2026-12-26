@@ -80,13 +80,55 @@ STYLES = {
 # ---------------------------------------------------------------- fonts
 
 _font_cache = {}
+_font_path = {}
+FONT_NOTES = []
+# If the fonts folder is missing (some marketplaces ship text files only), fetch the same
+# open-source fonts once from Google Fonts' GitHub repo into a local cache.
+FONT_SOURCES = {
+    "Inter": "ofl/inter/Inter%5Bopsz,wght%5D.ttf",
+    "Fraunces": "ofl/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf",
+    "PlayfairDisplay": "ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf",
+    "SpaceGrotesk": "ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf",
+    "JetBrainsMono": "ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
+    "Caveat": "ofl/caveat/Caveat%5Bwght%5D.ttf",
+}
+FALLBACKS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+             "/Library/Fonts/Arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf", "C:/Windows/Fonts/arial.ttf"]
+
+
+def font_file(family):
+    if family in _font_path:
+        return _font_path[family]
+    cache = os.path.join(os.path.expanduser("~"), ".cache", "swipe-studio", "fonts")
+    for d in (FONTS, cache):
+        p = os.path.join(d, family + ".ttf")
+        if os.path.exists(p):
+            _font_path[family] = p
+            return p
+    try:
+        import urllib.request
+        os.makedirs(cache, exist_ok=True)
+        p = os.path.join(cache, family + ".ttf")
+        url = "https://raw.githubusercontent.com/google/fonts/main/" + FONT_SOURCES[family]
+        with urllib.request.urlopen(url, timeout=20) as r, open(p + ".part", "wb") as out:
+            out.write(r.read())
+        os.replace(p + ".part", p)
+        _font_path[family] = p
+        return p
+    except Exception:
+        for p in FALLBACKS:
+            if os.path.exists(p):
+                FONT_NOTES.append(f"font {family} unavailable (offline?); used {os.path.basename(p)} instead, so the style will look plainer.")
+                _font_path[family] = p
+                return p
+        raise SystemExit(f"No usable font: put {family}.ttf in {FONTS} or allow access to raw.githubusercontent.com.")
 
 
 def font(family, weight, size, axes_over=None):
     key = (family, weight, size, tuple(sorted((axes_over or {}).items())))
     if key in _font_cache:
         return _font_cache[key]
-    f = ImageFont.truetype(os.path.join(FONTS, family + ".ttf"), size)
+    f = ImageFont.truetype(font_file(family), size)
     try:
         axes = f.get_variation_axes()
         vals = []
@@ -659,6 +701,7 @@ def render(spec, out_dir):
     pdf = os.path.join(out_dir, "carousel.pdf")
     imgs[0].save(pdf, save_all=True, append_images=imgs[1:], resolution=144)
     contact_sheet(paths, os.path.join(out_dir, "contact-sheet.png"), W, H)
+    warnings.extend(dict.fromkeys(FONT_NOTES))
     checks = {k: round(min(contrast(st[k], st["bg"][0]), contrast(st[k], st["bg"][1])), 1) for k in ("fg", "muted")}
     report = dict(style=name, format=fmt, size=[W, H], slide_count=len(slides), slides=paths, pdf=pdf,
                   contact_sheet=os.path.join(out_dir, "contact-sheet.png"), accent=st["accent"],

@@ -89,5 +89,6 @@ Also give one line of alt text per slide for Instagram and LinkedIn.
 - `PROBLEM ... does not fit`: shorten that slide's text, or split it into two slides.
 - `contrast ... below 4.5:1`: choose a darker or lighter custom color.
 - No Pillow: run `pip install pillow`, then render again.
+- `font ... unavailable` warning: the fonts folder is missing and the fonts couldn't be downloaded (they load once from Google Fonts' GitHub repo into `~/.cache/swipe-studio/fonts`). The slides still render in a plain font; tell the user the style will look plainer.
 
 Run `python3 scripts/render.py --list-styles` to print the styles.
