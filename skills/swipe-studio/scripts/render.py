@@ -5,7 +5,7 @@ Usage:
   python3 render.py spec.json OUT_DIR
   python3 render.py --list-styles
 
-Needs only Pillow. Fonts are bundled in ../assets/fonts (SIL Open Font License).
+Needs only Pillow. Fonts (SIL Open Font License) are bundled in ../assets/fonts, or downloaded once if missing.
 Exit code 0 = rendered and passed every check, 1 = rendered with problems (see report.json),
 2 = bad spec.
 """
