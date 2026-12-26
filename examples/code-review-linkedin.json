@@ -1,0 +1,17 @@
+{
+  "style": "clean-corporate",
+  "format": "portrait",
+  "accent": "#0A7C66",
+  "handle": "@dev.priya",
+  "slides": [
+    {"type": "cover", "kicker": "Code review", "title": "Most code reviews fail for 4 ==boring== reasons", "subtitle": "And 4 fixes that cut our review time in half"},
+    {"type": "point", "number": 1, "title": "PRs are too big", "body": "Anything over **400 lines** gets skimmed, not reviewed."},
+    {"type": "point", "number": 2, "title": "Reviewers argue about style", "body": "Comments go to formatting instead of logic. That is a **linter's** job."},
+    {"type": "point", "number": 3, "title": "Nobody explains the why", "body": "Authors skip why the change exists, so reviewers ==guess==."},
+    {"type": "point", "number": 4, "title": "Feedback sits for days", "body": "By the time comments land, the **context** is gone."},
+    {"type": "steps", "title": "The fix: 4 team rules", "steps": ["Keep PRs small, under 400 lines", "Automate style with a formatter", "Write a 3-line PR description", "Agree on a 24-hour review window"]},
+    {"type": "list", "title": "The 3-line PR description", "items": ["**What** changed", "**Why** it exists", "**How** to test it"]},
+    {"type": "stat", "value": "~50%", "label": "less review time for teams that adopted these rules", "source": "Our internal tracking"},
+    {"type": "cta", "title": "Which one hurts your team most?", "body": "Comment the number: 1, 2, 3 or 4.", "button": "Comment below"}
+  ]
+}

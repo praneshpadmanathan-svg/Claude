@@ -1,0 +1,70 @@
+{
+ "style": "midnight-editorial",
+ "format": "portrait",
+ "handle": "@yourhandle",
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "Study smarter",
+   "title": "You don't need more hours. You need ==better reps==.",
+   "subtitle": "5 study habits with real research behind them"
+  },
+  {
+   "type": "point",
+   "number": 1,
+   "title": "Test yourself, don't reread",
+   "body": "Rereading feels productive because the page looks familiar. Pulling the answer from memory is what makes it stick. Close the book and **write what you remember**."
+  },
+  {
+   "type": "list",
+   "title": "Spread it out",
+   "items": [
+    "30 minutes a day for 6 days beats 3 hours the night before",
+    "Review on day 1, day 3, then day 7",
+    "Leave a gap long enough that it feels a little hard"
+   ]
+  },
+  {
+   "type": "compare",
+   "title": "Highlighting vs. recall",
+   "left_label": "Feels good",
+   "left": [
+    "Highlighting",
+    "Rereading notes",
+    "Watching the lecture again"
+   ],
+   "right_label": "Works",
+   "right": [
+    "Practice questions",
+    "Blank-page recall",
+    "Teaching a friend"
+   ]
+  },
+  {
+   "type": "stat",
+   "value": "3x",
+   "label": "higher test scores when practice problems were ==mixed== instead of grouped by type",
+   "source": "Rohrer & Taylor (2007), math practice study"
+  },
+  {
+   "type": "steps",
+   "title": "Tonight's 30-minute plan",
+   "steps": [
+    "10 min: write everything you remember from today's class",
+    "10 min: check it against your notes and fix the gaps",
+    "10 min: do 5 practice questions you haven't seen"
+   ]
+  },
+  {
+   "type": "quote",
+   "quote": "The feeling of knowing is not the same as knowing.",
+   "author": "every exam ever"
+  },
+  {
+   "type": "cta",
+   "title": "Save this for exam week",
+   "body": "Send it to the friend who highlights the whole textbook.",
+   "button": "Follow for more"
+  }
+ ]
+}

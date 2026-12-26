@@ -1,0 +1,29 @@
+{
+  "style": "midnight-editorial",
+  "format": "portrait",
+  "size": [
+    1080,
+    1350
+  ],
+  "slide_count": 8,
+  "slides": [
+    "study-midnight-editorial/slide-01.png",
+    "study-midnight-editorial/slide-02.png",
+    "study-midnight-editorial/slide-03.png",
+    "study-midnight-editorial/slide-04.png",
+    "study-midnight-editorial/slide-05.png",
+    "study-midnight-editorial/slide-06.png",
+    "study-midnight-editorial/slide-07.png",
+    "study-midnight-editorial/slide-08.png"
+  ],
+  "pdf": "study-midnight-editorial/carousel.pdf",
+  "contact_sheet": "study-midnight-editorial/contact-sheet.png",
+  "accent": "#E3B55B",
+  "contrast": {
+    "fg": 13.7,
+    "muted": 7.4
+  },
+  "problems": [],
+  "warnings": [],
+  "ok": true
+}
