@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/listing/0-gemini-hero.png" alt="Swipe Studio: finished Instagram and LinkedIn carousels from one message" width="100%"></p>
+
 <h1 align="center">Swipe Studio</h1>
 <p align="center"><b>Ask Claude for a carousel. Get finished, ready-to-post slides.</b></p>
 

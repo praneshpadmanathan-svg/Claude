@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Hero art for the README and listings, made with Gemini (Nano Banana) and finished in Pillow.
+
 ## 1.0.0 (2026-12-26)
 
 - First release: 8 styles, 8 slide types, 3 formats
