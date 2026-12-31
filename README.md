@@ -9,7 +9,10 @@
 <img alt="Needs only Pillow" src="https://img.shields.io/badge/dependencies-Pillow%20only-0b5d63">
 <img alt="Claude skill" src="https://img.shields.io/badge/Claude-skill-0b5d63">
 <img alt="Tests" src="https://img.shields.io/badge/tests-30%20passing-0b5d63">
+<a href="https://agensi.io/skills/swipe-studio-instagram-linkedin-carousel-maker"><img alt="Free on Agensi" src="https://img.shields.io/badge/Agensi-free-0b5d63"></a>
 </p>
+
+<p align="center"><a href="#install">Install</a> · <a href="dist/swipe-studio.zip">Download the zip</a> · <a href="https://agensi.io/skills/swipe-studio-instagram-linkedin-carousel-maker">Agensi listing</a> · <a href="#8-styles">See the 8 styles</a></p>
 
 <p align="center"><img src="docs/demo.gif" alt="A carousel made with Swipe Studio, swiping through 7 slides" width="380"></p>
 
@@ -60,11 +63,19 @@ Every style takes your brand color with one line: `"accent": "#0A7C66"`.
 2. Open Settings → Capabilities → Skills → Upload skill, and pick the zip.
 3. Ask: *"Make a carousel about …"*
 
-**Claude Code**
+**Claude Code, Cursor and other agents (one command)**
+```bash
+npx skills add praneshpadmanathan-svg/Claude
+```
+
+Or copy it by hand:
 ```bash
 git clone https://github.com/praneshpadmanathan-svg/Claude swipe-studio
 cp -r swipe-studio/skills/swipe-studio ~/.claude/skills/
 ```
+
+**Agensi**
+It's also listed free on [Agensi](https://agensi.io/skills/swipe-studio-instagram-linkedin-carousel-maker), the AI skills marketplace.
 
 ## How it works
 
@@ -96,7 +107,7 @@ The spec format is documented in [`skills/swipe-studio/SKILL.md`](skills/swipe-s
 - Brand kits: save your colors, handle and favorite style once
 - Animated export for Reels
 
-Ideas and style requests are welcome in [Issues](../../issues).
+Ideas and style requests are welcome in [Issues](../../issues). If Swipe Studio saved you a Canva session, a star helps other people find it.
 
 ## License
 
